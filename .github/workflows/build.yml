@@ -1,0 +1,16 @@
+﻿name: Build VEX IPA
+on: [push]
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGN_ALLOWED=NO CONFIGURATION_BUILD_DIR=build_out
+          mkdir -p Payload
+          cp -r build_out/App.app Payload/
+          zip -r VEX.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VEX-iOS15-IPA
+          path: VEX.ipa
