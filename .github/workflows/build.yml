@@ -10,7 +10,8 @@ jobs:
       - name: Install and Build IPA
         run: |
           npm install
-          npx cap sync ios
+          chmod -R +x node_modules/.bin
+          ./node_modules/.bin/cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGN_ALLOWED=NO CONFIGURATION_BUILD_DIR=build_out
           mkdir -p Payload
           cp -r build_out/App.app Payload/
