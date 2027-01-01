@@ -1,8 +1,8 @@
-﻿name: Build VEX IPA
+name: Build VEX IPA
 on: [push]
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - run: |
