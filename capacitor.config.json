@@ -1,0 +1,8 @@
+{
+  "appId": "com.kagesc.vex",
+  "appName": "VEX",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
